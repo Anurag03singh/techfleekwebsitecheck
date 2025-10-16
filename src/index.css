@@ -1,0 +1,49 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?&family=Outfit:wght@100..900&family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&display=swap');
+
+/* Smooth scrolling for the entire website */
+html {
+  scroll-behavior: smooth;
+}
+
+@theme {
+  --shadow-3xl: 0px 5px 10px rgba(0, 0, 0, 0.3); 
+  --shadow-4xl: 0px 0px 10px rgba(0, 0, 0, 0.5); 
+  --shadow-c: 0 0 10px rgba(152, 200, 90,0.8)
+}
+
+.background-img{
+  background-image: url('./assets/background.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.text-gradient{
+  background: linear-gradient(120deg, #98C85A ,#000000 );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 20px;
+}
+
+.bg-theme-color{
+  background-color: #98C85A;
+}
+.text-color{
+  color: #98C85A;
+}
+
+.banner{
+  background-image: url('./assets/banner.png');
+  background-size: cover;
+  background-position: center;
+}
+
+/* Hide scrollbar for webkit browsers */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;  /* Chrome, Safari and Opera */
+}
