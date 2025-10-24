@@ -13,12 +13,17 @@ import Frontend from '../Components/Frontend'
 import Backend from '../Components/Backend'
 import Framework from '../Components/Framework'
 import Database from '../Components/Database'
+import TestimonialCard from '../Components/TestimonialCard'
+import TestimonialsCarousel from '../Components/TestimonialsCarousel'
+import { mockRootProps } from './testimonialsMockData'
 
 
 
 const Home = () => {
   const [experties, setExperties] = useState('Sales')
   const [tech, setTech] = useState('Frontend')
+  const [currentIndex, setCurrentIndex] = useState(0)
+  const [isTransitioning, setIsTransitioning] = useState(false)
 
   const scrollRef = useRef(null);
 
@@ -34,9 +39,38 @@ const Home = () => {
     }
   };
 
+  const nextSlide = () => {
+    if (!isTransitioning && currentIndex < services.length - 3) {
+      setIsTransitioning(true);
+      setCurrentIndex(prev => prev + 1);
+      setTimeout(() => setIsTransitioning(false), 500);
+    }
+  };
+
+  const prevSlide = () => {
+    if (!isTransitioning && currentIndex > 0) {
+      setIsTransitioning(true);
+      setCurrentIndex(prev => prev - 1);
+      setTimeout(() => setIsTransitioning(false), 500);
+    }
+  };
+
+  const handleMouseMove = (e) => {
+    const screenWidth = window.innerWidth;
+    const mouseX = e.clientX;
+    const leftThreshold = screenWidth * 0.2; // Left 20% of screen
+    const rightThreshold = screenWidth * 0.8; // Right 20% of screen
+    
+    if (mouseX < leftThreshold) {
+      prevSlide();
+    } else if (mouseX > rightThreshold) {
+      nextSlide();
+    }
+  };
+
   const services = [
     {
-      icon: assets.code, // you can use <img src={...} /> too
+      icon: assets.code,
       title: 'Custom Software Development',
       desc: 'Tailored software solutions built from scratch to meet your unique business requirements and scale with your growth.',
       points: ['Enterprise Applications', 'API Development & Integration', 'Database Architecture'],
@@ -50,7 +84,6 @@ const Home = () => {
       points: ['React & Next.js Development', 'E-commerce Solutions', 'Progressive Web Apps'],
       btn: 'View Projects',
       arrow: assets.arrow_icon
-
     },
     {
       icon: assets.mobile,
@@ -59,7 +92,22 @@ const Home = () => {
       points: ['iOS & Android Native', 'React Native & Flutter', 'App Store Optimization'],
       btn: 'Get Started',
       arrow: assets.arrow_icon
-
+    },
+    {
+      icon: assets.code,
+      title: 'Service Title 4',
+      desc: 'Add your service description here. This will be a detailed explanation of what this service offers to clients.',
+      points: ['Feature Point 1', 'Feature Point 2', 'Feature Point 3'],
+      btn: 'Learn More',
+      arrow: assets.arrow_icon
+    },
+    {
+      icon: assets.webDev,
+      title: 'Service Title 5',
+      desc: 'Add your service description here. This will be a detailed explanation of what this service offers to clients.',
+      points: ['Feature Point 1', 'Feature Point 2', 'Feature Point 3'],
+      btn: 'Explore',
+      arrow: assets.arrow_icon
     },
   ]
   const techStack = [
@@ -126,52 +174,76 @@ const Home = () => {
         </div>
       </section>
 
-      <section id="services" className="background-img flex flex-col items-center gap-6 py-8 px-4 scroll-mt-[75px]">
+      <section id="services" className="background-img flex flex-col items-center gap-8 py-12 md:py-16 px-4 scroll-mt-[75px] min-h-screen" onMouseMove={handleMouseMove}>
         {/* heading */}
-        <div className="flex flex-col items-center">
+        <div className="flex flex-col items-center gap-3 max-w-[1200px]">
           <p className="text-[18px] md:text-[20px] font-semibold text-gradient">
             TechFleek Services
           </p>
-          <h1 className="text-[28px] md:text-[36px] font-semibold text-center">
+          <h1 className="text-[32px] md:text-[40px] lg:text-[48px] font-semibold text-center leading-tight">
             Transforming Ideas Into Digital Reality
           </h1>
-          <p className="text-center w-full md:w-[87%]">
+          <p className="text-center text-[16px] md:text-[18px] leading-relaxed w-full md:w-[90%] lg:w-[80%] max-w-[900px]">
             We deliver cutting-edge software solutions that drive business growth,
             enhance user experiences, and keep you ahead of the competition.
           </p>
         </div>
 
-        {/* cards */}
-        <div className="w-full max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 justify-items-center">
-            {services.map((service, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col gap-2.5 items-start w-full max-w-[380px] h-auto p-5 lg:p-6 hover:bg-gradient-to-b from-[#fff] to-[#98C85A] duration-150 cursor-pointer rounded-xl border border-[#E1E1E1] hover:shadow-4xl bg-white"
-              >
-                <div className="p-3 h-[64px] w-[64px] flex justify-center items-center rounded-lg bg-gradient-to-br from-[#98C85A] to-[#000000]">
-                  <img className="w-[24px] h-[24px]" src={service.icon} alt="" />
+        {/* cards carousel */}
+        <div className="w-full max-w-[1100px] mx-auto px-4 flex-1 flex items-center">
+          <div className="relative w-full overflow-hidden">
+            <div 
+              className="flex transition-transform duration-500 ease-in-out"
+              style={{ 
+                transform: `translateX(-${currentIndex * 33.333}%)`,
+                width: `${services.length * 33.333}%`
+              }}
+            >
+              {services.map((service, idx) => (
+                <div
+                  key={idx}
+                  className="flex-shrink-0 px-2 lg:px-3"
+                  style={{ width: `${100 / services.length}%` }}
+                >
+                  <div className="flex flex-col items-start w-full h-auto md:h-[528px] p-4 lg:p-6 hover:bg-gradient-to-b from-[#fff] to-[#98C85A] duration-150 cursor-pointer rounded-2xl border border-[#E1E1E1] hover:shadow-4xl bg-white">
+                    <div className="p-4 h-[72px] w-[72px] flex justify-center items-center rounded-xl bg-gradient-to-br from-[#98C85A] to-[#000000] mb-6">
+                      <img className="w-[32px] h-[32px]" src={service.icon} alt="" />
+                    </div>
+
+                    <h1 className="font-bold text-[22px] lg:text-[22px] leading-tight mb-4">{service.title}</h1>
+                    <p className="text-[15px]/[24px] lg:text-[16px]/[26px] mb-6">{service.desc}</p>
+
+                    <div className="space-y-4 mb-5">
+                      {service.points.map((pt, i) => (
+                        <span key={i} className="flex items-center gap-2.5">
+                          <img src={assets.tick} alt="" className="w-5 h-5 flex-shrink-0" />
+                          <p className='text-[14px]/[20px]'>{pt}</p>
+                        </span>
+                      ))}
+                    </div>
+
+                    <Link to='/#services' className="flex gap-2 items-center text-white py-2.5 px-7 bg-theme-color rounded-lg text-[15px] hover:opacity-90 transition-opacity mt-auto -mt-3">
+                      {service.btn}
+                      <img src={service.arrow} alt="" className="w-4 h-4" />
+                    </Link>
+                  </div>
                 </div>
-
-                <h1 className="font-bold text-[20px] lg:text-[22px]">{service.title}</h1>
-                <p className="text-[14px]/[22px] lg:text-[15px]/[24px]">{service.desc}</p>
-
-                <div className="space-y-0.5 mb-3">
-                  {service.points.map((pt, i) => (
-                    <span key={i} className="flex items-center gap-2">
-                      <img src={assets.tick} alt="" className="w-4 h-4" />
-                      <p className='text-[13px]/[18px]'>{pt}</p>
-                    </span>
-                  ))}
-                </div>
-
-                <Link to='/#services' className="flex gap-2 items-center text-white py-1.5 px-6 bg-theme-color rounded-lg text-sm">
-                  {service.btn}
-                  <img src={service.arrow} alt="" />
-                </Link>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
+        </div>
+
+        {/* Navigation indicators */}
+        <div className="flex gap-2 mt-4">
+          {Array.from({ length: services.length - 2 }).map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => setCurrentIndex(idx)}
+              className={`w-3 h-3 rounded-full transition-colors duration-300 ${
+                currentIndex === idx ? 'bg-theme-color' : 'bg-gray-300'
+              }`}
+            />
+          ))}
         </div>
       </section>
 
@@ -185,22 +257,38 @@ const Home = () => {
 
         <div className='mt-8 flex gap-20 items-center justify-center '>
           <div className='flex flex-col gap-5 flex-wrap' >
-            <div onClick={() => setTech('Frontend')} className={`${tech === 'Frontend' ? 'shadow-c ring-1 ring-[#98C85A] bg-[#F6FCEB]' : 'bg-white'} border p-4 w-115 md:w-[500px] md:h-[120px] rounded-xl border-[#E1E1E1] hover:shadow-c hover:bg-white hover:scale-103 duration-200 ease-in-out cursor-pointer`}>
+            <div 
+              onMouseEnter={() => setTech('Frontend')} 
+              onClick={() => setTech('Frontend')}
+              className={`${tech === 'Frontend' ? 'shadow-c ring-1 ring-[#98C85A] bg-[#F6FCEB]' : 'bg-white'} border p-4 w-115 md:w-[500px] md:h-[120px] rounded-xl border-[#E1E1E1] hover:shadow-c hover:bg-white hover:scale-103 duration-200 ease-in-out cursor-pointer`}
+            >
               <h1 className='font-bold text-base'>Frontend</h1>
               <p className='text-[16px]/[24px]' >Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt </p>
             </div>
 
-            <div onClick={() => setTech('Backend')} className={`${tech === 'Backend' ? 'shadow-c ring-1 ring-[#98C85A] bg-[#F6FCEB]' : 'bg-white'} border p-4 w-115 md:w-[500px] md:h-[120px] rounded-xl border-[#E1E1E1] hover:shadow-c hover:bg-white hover:scale-103 duration-200 ease-in-out cursor-pointer`}>
+            <div 
+              onMouseEnter={() => setTech('Backend')} 
+              onClick={() => setTech('Backend')}
+              className={`${tech === 'Backend' ? 'shadow-c ring-1 ring-[#98C85A] bg-[#F6FCEB]' : 'bg-white'} border p-4 w-115 md:w-[500px] md:h-[120px] rounded-xl border-[#E1E1E1] hover:shadow-c hover:bg-white hover:scale-103 duration-200 ease-in-out cursor-pointer`}
+            >
               <h1 className='font-bold text-base'>Backend</h1>
               <p className='text-[16px]/[24px]'>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt </p>
             </div>
 
-            <div onClick={() => setTech('Framework')} className={`${tech === 'Framework' ? 'shadow-c ring-1 ring-[#98C85A] bg-[#F6FCEB]' : 'bg-white'} border p-4 w-115 md:w-[500px] md:h-[120px] rounded-xl border-[#E1E1E1] hover:shadow-c hover:bg-white hover:scale-103 duration-200 ease-in-out cursor-pointer`}>
+            <div 
+              onMouseEnter={() => setTech('Framework')} 
+              onClick={() => setTech('Framework')}
+              className={`${tech === 'Framework' ? 'shadow-c ring-1 ring-[#98C85A] bg-[#F6FCEB]' : 'bg-white'} border p-4 w-115 md:w-[500px] md:h-[120px] rounded-xl border-[#E1E1E1] hover:shadow-c hover:bg-white hover:scale-103 duration-200 ease-in-out cursor-pointer`}
+            >
               <h1 className='font-bold text-base'>Framework</h1>
               <p className='text-[16px]/[24px]'>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt </p>
             </div>
 
-            <div onClick={() => setTech('Databases')} className={`${tech === 'Databases' ? 'shadow-c ring-1 ring-[#98C85A] bg-[#F6FCEB]' : 'bg-white'} border p-4 w-115 md:w-[500px] md:h-[120px] rounded-xl border-[#E1E1E1] hover:shadow-c hover:bg-white hover:scale-103 duration-200 ease-in-out cursor-pointer`}>
+            <div 
+              onMouseEnter={() => setTech('Databases')} 
+              onClick={() => setTech('Databases')}
+              className={`${tech === 'Databases' ? 'shadow-c ring-1 ring-[#98C85A] bg-[#F6FCEB]' : 'bg-white'} border p-4 w-115 md:w-[500px] md:h-[120px] rounded-xl border-[#E1E1E1] hover:shadow-c hover:bg-white hover:scale-103 duration-200 ease-in-out cursor-pointer`}
+            >
               <h1 className='font-bold text-base'>Databases</h1>
               <p className='text-[16px]/[24px]'>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt </p>
             </div>
@@ -392,28 +480,21 @@ const Home = () => {
         </h2>
 
         {/* Subtitle */}
-        <p className="text-sm md:text-base text-gray-600 max-w-[650px] mx-auto mb-10">
-          Explore our recent software projects and see how we’ve helped companies
-          transform their digital presence
+        <p className="text-sm md:text-base text-gray-600 max-w-[650px] mx-auto mb-10 whitespace-nowrap">
+          Explore our recent software projects and see how we've helped companies transform their digital presence
         </p>
 
-        {/* View All CTA */}
-        <div className="mb-6">
-          <Link to='/casestudy' className="inline-flex items-center gap-2 text-white py-2 px-6 bg-theme-color rounded-lg">
-            View all case studies
-            <img src={assets.arrow_icon} alt="" />
-          </Link>
-        </div>
+
 
         {/* Case Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5 lg:gap-6 justify-items-center px-2 sm:px-10 md:px-16 lg:px-20">
 
           {/* Card 1 */}
-          <div className="bg-white rounded-2xl shadow-md hover:shadow-c transition-transform duration-200 ease-in-out overflow-hidden max-w-[370px]">
-            <div className="bg-gray-100 flex justify-center items-center">
-              <img src={assets.CaseStudy1} alt="Analytics SaaS Platform" className="w-full h-auto" />
+          <div className="bg-white rounded-2xl shadow-md hover:shadow-c transition-transform duration-200 ease-in-out overflow-hidden w-[389px] h-[453px]">
+            <div className="bg-gray-100 flex justify-center items-center h-[280px]">
+              <img src={assets.CaseStudy1} alt="Analytics SaaS Platform" className="w-full h-full object-cover" />
             </div>
-            <div className="p-5 text-left">
+            <div className="p-5 text-left h-[173px] flex flex-col justify-between">
               <h3 className="text-lg font-medium mb-2 text-black">Analytics SaaS Platform</h3>
               <p className="text-sm md:text-base text-gray-600 leading-relaxed">
                 Complete dashboard redesign for a data analytics company, improving
@@ -423,11 +504,11 @@ const Home = () => {
           </div>
 
           {/* Card 2 */}
-          <div className="bg-white rounded-2xl shadow-md hover:shadow-c transition-transform duration-200 ease-in-out overflow-hidden max-w-[370px]">
-            <div className="bg-gray-100 flex justify-center items-center">
-              <img src={assets.CaseStudy1} alt="FinTech Mobile App" className="w-full h-auto" />
+          <div className="bg-white rounded-2xl shadow-md hover:shadow-c transition-transform duration-200 ease-in-out overflow-hidden w-[389px] h-[453px]">
+            <div className="bg-gray-100 flex justify-center items-center h-[280px]">
+              <img src={assets.CaseStudy1} alt="FinTech Mobile App" className="w-full h-full object-cover" />
             </div>
-            <div className="p-5 text-left">
+            <div className="p-5 text-left h-[173px] flex flex-col justify-between">
               <h3 className="text-lg font-medium mb-2 text-black">FinTech Mobile App</h3>
               <p className="text-sm md:text-base text-gray-600 leading-relaxed">
                 End-to-end mobile application design and development for a financial
@@ -437,11 +518,11 @@ const Home = () => {
           </div>
 
           {/* Card 3 */}
-          <div className="bg-white rounded-2xl shadow-md hover:shadow-c transition-transform duration-200 ease-in-out overflow-hidden max-w-[370px]">
-            <div className="bg-gray-100 flex justify-center items-center">
-              <img src={assets.CaseStudy1} alt="E-Commerce Platform" className="w-full h-auto" />
+          <div className="bg-white rounded-2xl shadow-md hover:shadow-c transition-transform duration-200 ease-in-out overflow-hidden w-[389px] h-[453px]">
+            <div className="bg-gray-100 flex justify-center items-center h-[280px]">
+              <img src={assets.CaseStudy1} alt="E-Commerce Platform" className="w-full h-full object-cover" />
             </div>
-            <div className="p-5 text-left">
+            <div className="p-5 text-left h-[173px] flex flex-col justify-between">
               <h3 className="text-lg font-medium mb-2 text-black">E-Commerce Platform</h3>
               <p className="text-sm md:text-base text-gray-600 leading-relaxed">
                 Custom web application development for a growing e-commerce business
@@ -450,7 +531,19 @@ const Home = () => {
             </div>
           </div>
         </div>
+
+        {/* See More Projects Button */}
+        <div className="flex justify-center mt-8">
+          <Link to="/casestudy" className="bg-theme-color text-white px-8 py-3 rounded-full font-semibold text-base hover:opacity-90 transition-opacity flex items-center gap-2">
+            See More Projects
+            <img src={assets.arrow_icon} alt="arrow" className="w-4 h-4" />
+          </Link>
+        </div>
+
       </section>
+
+      {/* New Testimonials Section with Carousel using original card design */}
+      <TestimonialsCarousel testimonials={mockRootProps.testimonials} />
 
       <section className='bg-[linear-gradient(120deg,#000000_50%,#98C85A)] h-[320px]'>
 

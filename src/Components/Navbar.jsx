@@ -37,7 +37,7 @@ const Navbar = () => {
       <div className={`px-10 h-[75px] flex justify-between items-center 
         fixed top-0 left-0 w-full z-50 bg-white transition-shadow duration-300 
         ${scrolled ? 'shadow-md' : ''}`}>
-        <div className=''>
+        <div className='flex items-center'>
           <Link to='/'><img onClick={() => setMenu('home')} className={menu === 'home' ? 'w-[175px]' : 'w-[175px]'} src={assets.Techfleek_Logo} alt="" /></Link>
         </div>
         <ul className="hidden md:flex gap-6 lg:gap-10 font-semibold items-center">
@@ -45,11 +45,12 @@ const Navbar = () => {
           <li><Link onClick={() => setMenu('service')} className={menu === 'service' ? 'bg-gradient-to-r from-[#98C85A] to-[#000000] bg-clip-text text-transparent' : ''} to='/#services' >Services</Link></li>
           <li><Link onClick={() => setMenu('casestudy')} className={menu === 'casestudy' ? 'bg-gradient-to-r from-[#98C85A] to-[#000000] bg-clip-text text-transparent' : ''} to='/#casestudies' >Case Study</Link></li>
           <li><Link onClick={() => setMenu('dataservices')} className={menu === 'dataservices' ? 'bg-gradient-to-r from-[#98C85A] to-[#000000] bg-clip-text text-transparent' : ''} to='/dataservices' >Data Services</Link></li>
+          <li><Link onClick={() => setMenu('enquire')} className={menu === 'enquire' ? 'bg-gradient-to-r from-[#98C85A] to-[#000000] bg-clip-text text-transparent' : ''} to='/enquire' >Enquire</Link></li>
         </ul>
 
-        <Link to='/contact' className="hidden sm:flex items-center gap-3 lg:gap-2 pl-3 pr-3 py-3 lg:py-1.5 bg-[#98C85A] rounded-xl">
-          <p className='text-white text-sm md:text-base lg:text-xl whitespace-nowrap'> Request a Call </p>
-          <img className='w-[14px] h-[14px] lg:w-[16px] lg:h-[16px]' src={assets.arrow_icon} alt="arrow" />
+        <Link to='/contact' className="hidden sm:flex items-center gap-2 px-4 md:px-5 py-2 md:py-2.5 bg-[#98C85A] rounded-xl hover:opacity-90 transition-opacity">
+          <p className='text-white text-sm md:text-base whitespace-nowrap font-medium'>Request a call back</p>
+          <img className='w-[14px] h-[14px] md:w-[16px] md:h-[16px]' src={assets.arrow_icon} alt="arrow" />
         </Link>
         <img onClick={() => setExtend(true)} className='lg:hidden h-12' src={assets.toggle} alt="" />
       </div>
@@ -69,6 +70,8 @@ const Navbar = () => {
 
 
             <li><Link onClick={() => setMenu('dataservices')} className={menu === 'dataservices' ? 'bg-gradient-to-r from-[#98C85A] to-[#000000] bg-clip-text text-transparent text-xl' : 'text-xl'} to='/dataservices' >Data Services</Link></li>
+
+            <li><Link onClick={() => setMenu('enquire')} className={menu === 'enquire' ? 'bg-gradient-to-r from-[#98C85A] to-[#000000] bg-clip-text text-transparent text-xl' : 'text-xl'} to='/enquire' >Enquire</Link></li>
 
           </ul>
           <Link to='/contact' className="flex items-center gap-2 pl-3 pr-2 py-2 bg-[#98C85A] rounded-xl w-fit">

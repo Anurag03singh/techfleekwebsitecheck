@@ -93,6 +93,39 @@ import SpringBoot from './SpringBoot_Logo.png'
 import Express from './Express_Logo.png'
 import Ruby from './Ruby_Logo.png'
 import Laravel from './Laravel_Logo.png'
+import Vector5 from './Vector 5.png'
+import Vector6 from './Vector 6.png'
+import Vector8 from './Vector 8.png'
+import Vector9 from './Vector 9.png'
+import Vector10 from './Vector 10.png'
+import Vector11 from './Vector 11.png'
+import Group34 from './Group 34.png'
+import Group37 from './Group 37.png'
+import Group40 from './Group 40.png'
+import Group511 from './Group 511.png'
+import Group512 from './Group 512.png'
+import Group513 from './Group 513.png'
+import Group520 from './Group 520.png'
+import Group7 from './Group 7.png'
+import Group73 from './Group 73.png'
+import Group82 from './Group 82.png'
+import Group83 from './Group 83.png'
+import Group84 from './Group 84.png'
+import Group345 from './Group 345.png'
+import Group347 from './Group 347.png'
+import Ellipse25 from './Ellipse 25.png'
+import Ellipse26 from './Ellipse 26.png'
+import Why1 from './Why -1.png'
+import Why2 from './Why -2.png'
+import Why3 from './Why -3.png'
+import Rectangle74 from './Rectangle 74.png'
+import Rectangle77 from './Rectangle 77.png'
+import Rectangle86 from './Rectangle 86.png'
+import profile from './profile.png'
+import Group50 from './Group 50.png'
+import Group78 from './Group 78.png'
+import Group79 from './Group 79.png'
+import Group80 from './Group 80.png'
 
 
 export const assets = {
@@ -190,5 +223,38 @@ export const assets = {
     Java,
     Python,
     Nodejs,
-    Net
+    Net,
+    Vector5,
+    Vector6,
+    Vector8,
+    Vector9,
+    Vector10,
+    Vector11,
+    Group34,
+    Group37,
+    Group40,
+    Group511,
+    Group512,
+    Group513,
+    Group520,
+    Group7,
+    Group73,
+    Group82,
+    Group83,
+    Group84,
+    Group345,
+    Group347,
+    Ellipse25,
+    Ellipse26,
+    Why1,
+    Why2,
+    Why3,
+    Rectangle74,
+    Rectangle77,
+    Rectangle86,
+    profile,
+    Group50,
+    Group78,
+    Group79,
+    Group80
 }

@@ -7,6 +7,7 @@ import CaseStudy from './pages/CaseStudy'
 import DataServices from './pages/DataServices'
 import Contact from './pages/Contact'
 import Careers from './pages/Careers'
+import Enquire from './pages/Enquire'
 import Navbar from './Components/Navbar'
 import Footer from './Components/Footer'
 import Sales from './Components/Sales'
@@ -30,7 +31,7 @@ const App = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [location.pathname, location.hash]);
   return (
-    <div>
+    <div className="overflow-x-hidden">
       <Navbar />
       <div className="mt-[75px]">
         <Routes>
@@ -41,6 +42,7 @@ const App = () => {
         <Route path='/dataservices' element={<DataServices />} />
         <Route path='/contact' element={<Contact />} />
         <Route path='/careers' element={<Careers />} />
+        <Route path='/enquire' element={<Enquire />} />
         <Route path='/sales' element={<Sales />} />
         <Route path='/edtech' element={<Healthtech />} />
         <Route path='/finance' element={<Healthtech />} />

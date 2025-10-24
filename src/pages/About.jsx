@@ -1,455 +1,309 @@
-import React from 'react'
 import { assets } from '../assets/assets'
+import { useRef } from 'react'
+import WhyChooseUs from '../Components/WhyChooseUs'
+import AboutTeamSection from '../Components/AboutTeamSection'
+import PortfolioCard from '../Components/PortfolioCard'
+import TestimonialsCarousel from '../Components/TestimonialsCarousel'
+import { mockRootProps } from '../Components/aboutTeamMockData'
+import { mockRootProps as testimonialsMockData } from './testimonialsMockData'
 
 const About = () => {
-  const skillsData = [
-    { skill: 'UI/UX design', percentage: 90 },
-    { skill: 'Frontend Development', percentage: 85 },
-    { skill: 'Backend Development', percentage: 80 },
-    { skill: 'Website Performance Optimization', percentage: 75 },
-    { skill: 'Custom Software Solutions', percentage: 70 }
-  ]
+  const scrollRef = useRef(null);
 
-  const teamMembers = [
-    {
-      name: 'Jane Dow',
-      position: 'CEO',
-      image: assets.Profile_Pic1,
-      social: {
-        linkedin: '#',
-        facebook: '#',
-        github: '#',
-        email: '#'
-      }
-    },
-    {
-      name: 'Jane Dow',
-      position: 'CEO',
-      image: assets.Profile_Pic2,
-      social: {
-        linkedin: '#',
-        facebook: '#',
-        github: '#',
-        email: '#'
-      }
-    },
-    {
-      name: 'Jane Dow',
-      position: 'CEO',
-      image: assets.Profile_Pic3,
-      social: {
-        linkedin: '#',
-        facebook: '#',
-        github: '#',
-        email: '#'
-      }
+  const scroll = (direction) => {
+    if (scrollRef.current) {
+      const cardWidth = scrollRef.current.firstChild.offsetWidth;
+      const gap = 20;
+      const scrollAmount = (cardWidth + gap) * 2;
+      scrollRef.current.scrollBy({
+        left: direction === "left" ? -scrollAmount : scrollAmount,
+        behavior: "smooth",
+      });
     }
+  };
+
+  const client = [
+    { img: assets.Bollco, alt: "Bollco" },
+    { img: assets.Greysell, alt: "Greysell" },
+    { img: assets.Merezer, alt: "Merezer" },
+    { img: assets.Rising, alt: "Rising" },
+    { img: assets.Fotoart, alt: "Fotoart" },
+    { img: assets.Dygo, alt: "Dygo" },
   ]
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-hidden">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-black to-[#98C85A] text-white py-20 px-4">
-        <div className="max-w-6xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+      <section
+        className="relative flex items-center justify-center text-white w-full overflow-hidden bg-gradient-to-r from-[#98C85A] to-black"
+        style={{
+          height: '256px',
+          backgroundImage: `url(${assets.Group34})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      >
+        {/* Main Content Container - Perfectly Centered */}
+        <div className="flex flex-col items-center justify-center text-center w-full h-full px-4">
+          {/* ABOUT US Title */}
+          <h1
+            className="mb-4"
+            style={{
+              fontFamily: 'Red Hat Display',
+              fontWeight: 800,
+              fontSize: '48px',
+              lineHeight: '56px',
+              letterSpacing: '0.1px',
+              color: '#FFFFFF'
+            }}
+          >
             ABOUT US
           </h1>
-          <p className="text-xl md:text-2xl mb-8 max-w-4xl mx-auto opacity-90">
-            From Intuitive UI/UX design to robust software solutions to seamless website development
+
+          {/* Subtitle */}
+          <p
+            className="max-w-2xl mx-auto"
+            style={{
+              fontFamily: 'Red Hat Display',
+              fontWeight: 500,
+              fontSize: '16px',
+              lineHeight: '22px',
+              letterSpacing: '2px',
+              color: '#FFFFFF'
+            }}
+          >
+            From intuitive UI/UX design to robust software solutions to seamless website development
           </p>
-          <div className="flex items-center justify-center gap-2 text-lg">
-            <span>Home</span>
-            <span>></span>
-            <span>About</span>
+
+          {/* Breadcrumb - Integrated in the flow */}
+          <div className="flex items-center space-x-2 mt-6">
+            {/* Home */}
+            <span
+              style={{
+                fontFamily: 'Red Hat Display',
+                fontWeight: 500,
+                fontSize: '14px',
+                lineHeight: '20px',
+                letterSpacing: '1px',
+                color: '#FFFFFF',
+                opacity: 0.8
+              }}
+            >
+              Home
+            </span>
+
+            {/* Separator */}
+            <div className="w-1 h-1 bg-white rounded-full opacity-60" />
+
+            {/* About */}
+            <span
+              style={{
+                fontFamily: 'Red Hat Display',
+                fontWeight: 500,
+                fontSize: '14px',
+                lineHeight: '20px',
+                letterSpacing: '1px',
+                color: '#FFFFFF'
+              }}
+            >
+              About
+            </span>
           </div>
         </div>
       </section>
 
       {/* Who We Are Section */}
       <section className="py-16 px-4 bg-white">
-        <div className="max-w-6xl mx-auto">
+        <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="relative">
-              <div className="w-96 h-96 rounded-full bg-gradient-to-br from-blue-900 via-purple-800 to-cyan-400 flex items-center justify-center relative overflow-hidden">
-                {/* Isometric illustration placeholder */}
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-600 to-purple-700 opacity-80"></div>
-                <div className="relative z-10 text-center">
-                  <div className="w-20 h-20 bg-[#98C85A] rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-white text-2xl font-bold">10+</span>
-                  </div>
-                  <p className="text-white font-semibold">Years of Experience</p>
+            {/* Left side - Overlapping Circles */}
+            <div className="relative flex justify-center items-center">
+              {/* Large Circle - Ellipse 25 */}
+              <div className="relative" style={{ width: '472px', height: '472px' }}>
+                <img
+                  src={assets.Ellipse25}
+                  alt="Digital Solutions Illustration"
+                  className="w-full h-full object-cover rounded-full"
+                />
+              </div>
+
+              {/* Small Circle - Ellipse 2 (Overlapping) */}
+              <div
+                className="absolute bottom-8 right-8 rounded-full flex items-center justify-center shadow-2xl"
+                style={{
+                  width: '140px',
+                  height: '140px',
+                  background: 'linear-gradient(180deg, #98C85A 0%, #000000 100%)'
+                }}
+              >
+                <img
+                  src={assets.Ellipse2}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover rounded-full"
+                />
+                <div className="relative flex flex-col items-center justify-center text-center text-white w-full h-full z-10">
+                  <div className="text-3xl font-bold mb-1">10+</div>
+                  <div className="text-xs font-semibold leading-tight">Years of<br />Experience</div>
                 </div>
-                {/* Decorative elements */}
-                <div className="absolute top-10 left-10 w-8 h-8 bg-cyan-400 rounded opacity-60"></div>
-                <div className="absolute bottom-20 right-15 w-6 h-6 bg-purple-300 rounded opacity-60"></div>
-                <div className="absolute top-1/2 right-10 w-4 h-4 bg-pink-400 rounded opacity-60"></div>
               </div>
             </div>
-            
+
+            {/* Right side - Content */}
             <div>
-              <p className="text-[#98C85A] font-semibold mb-2 text-lg">WHO WE ARE</p>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6 leading-tight">
+              <p
+                className="mb-3 flex items-center"
+                style={{
+                  width: '158px',
+                  height: '20px',
+                  fontFamily: 'Red Hat Display',
+                  fontStyle: 'normal',
+                  fontWeight: 700,
+                  fontSize: '24px',
+                  lineHeight: '20px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  letterSpacing: '0.1px',
+                  background: 'linear-gradient(90deg, #98C85A 0%, #000000 100%)',
+                  WebkitBackgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  backgroundClip: 'text'
+                }}
+              >
+                WHO WE ARE
+              </p>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6 leading-tight text-gray-900">
                 We're on a Mission to Change Your View of Building Modern Digital Solutions.
               </h2>
-              
-              <p className="text-lg text-gray-600 mb-6 leading-relaxed">
+
+              <p className="text-lg text-gray-700 mb-6 leading-relaxed">
                 TechFleek is a values-driven software and website development company dedicated to empowering businesses with modern digital solutions.
               </p>
-              
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+
+              <p className="text-lg text-gray-700 mb-8 leading-relaxed">
                 We're more than just developers, with 10+ years of experience, helped dozens of entrepreneurs to solve below listed challenges & delivered successful products. It's not just about building a product—it's about seamlessly integrating your go-to-market strategy from the start.
               </p>
-
-
             </div>
           </div>
         </div>
       </section>
 
-      {/* Value Cards Section */}
-      <section className="py-16 px-4 bg-gray-100">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-3 gap-6">
-            {/* Card 1 - Radical Integrity */}
-            <div className="bg-gradient-to-br from-[#98C85A] via-[#7BA048] to-black rounded-xl p-6 text-white relative overflow-hidden">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center flex-shrink-0">
-                  <span className="text-[#98C85A] font-bold text-lg">1</span>
-                </div>
-                <div>
-                  <h4 className="font-bold text-lg mb-2">Radical Integrity</h4>
-                  <p className="text-sm opacity-90 leading-relaxed">
-                    Our people truly care for our work and for each other.
-                  </p>
-                </div>
-              </div>
-              {/* Decorative elements */}
-              <div className="absolute -bottom-4 -right-4 w-16 h-16 bg-white opacity-10 rounded-full"></div>
-            </div>
-            
-            {/* Card 2 - People First */}
-            <div className="bg-gradient-to-br from-black via-gray-800 to-[#98C85A] rounded-xl p-6 text-white relative overflow-hidden">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center flex-shrink-0">
-                  <span className="text-black font-bold text-lg">2</span>
-                </div>
-                <div>
-                  <h4 className="font-bold text-lg mb-2">People First</h4>
-                  <p className="text-sm opacity-90 leading-relaxed">
-                    We believe that a culture will build a thriving company.
-                  </p>
-                </div>
-              </div>
-              {/* Decorative elements */}
-              <div className="absolute -bottom-4 -right-4 w-16 h-16 bg-[#98C85A] opacity-20 rounded-full"></div>
-            </div>
-            
-            {/* Card 3 - Process Perfection */}
-            <div className="bg-white border-2 border-[#98C85A] rounded-xl p-6 relative overflow-hidden">
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 bg-[#98C85A] rounded-full flex items-center justify-center flex-shrink-0">
-                  <span className="text-white font-bold text-lg">3</span>
-                </div>
-                <div>
-                  <h4 className="font-bold text-lg mb-2 text-gray-800">Process Perfection</h4>
-                  <p className="text-sm text-gray-600 leading-relaxed">
-                    We're driven to becoming the best version of ourselves.
-                  </p>
-                </div>
-              </div>
-              {/* Decorative elements */}
-              <div className="absolute -bottom-4 -right-4 w-16 h-16 bg-[#98C85A] opacity-10 rounded-full"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Us Section */}
-      <section className="py-16 px-4 bg-gray-50">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-[#98C85A] font-semibold mb-2 text-lg">WHY CHOOSE US</p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-12">
-            Your Trusted Partner for Software, UI/UX, and Website Development
-          </h2>
-        </div>
-      </section>
-
-      {/* Skills & Experience Section */}
+      {/* Why Choose Us Section - Complete Redesign */}
       <section className="py-16 px-4 bg-white">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div>
-              <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-                From intuitive UI/UX design to robust software solutions to seamless website development, our team of experts crafts digital experiences that combine creativity, technology, and performance.
-              </p>
-              
-              <div className="space-y-6">
-                {skillsData.map((item, index) => (
-                  <div key={index}>
-                    <div className="flex justify-between mb-2">
-                      <span className="font-semibold text-gray-800">{item.skill}</span>
-                      <span className="font-semibold text-gray-800">{item.percentage}%</span>
-                    </div>
-                    <div className="w-full bg-gray-200 rounded-full h-3">
-                      <div 
-                        className="bg-[#98C85A] h-3 rounded-full transition-all duration-1000 ease-out"
-                        style={{ width: `${item.percentage}%` }}
-                      ></div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            
-            <div className="relative">
-              {/* Isometric design illustration placeholder */}
-              <div className="w-full h-96 bg-gradient-to-br from-purple-100 to-blue-100 rounded-lg flex items-center justify-center">
-                <div className="text-center">
-                  <div className="w-32 h-32 bg-gradient-to-br from-purple-500 to-blue-500 rounded-lg mx-auto mb-4 flex items-center justify-center">
-                    <span className="text-white text-4xl">🎨</span>
-                  </div>
-                  <p className="text-gray-600 font-semibold">UI/UX Design & Development</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-16 px-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="bg-gradient-to-r from-[#98C85A] to-black rounded-2xl p-8 md:p-12 text-white">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-              <div>
-                <h3 className="text-3xl md:text-4xl font-bold mb-2">8+</h3>
-                <p className="text-sm md:text-base opacity-90">ACTIVE CLIENTS</p>
-              </div>
-              <div>
-                <h3 className="text-3xl md:text-4xl font-bold mb-2">100+</h3>
-                <p className="text-sm md:text-base opacity-90">PROJECTS DONE</p>
-              </div>
-              <div>
-                <h3 className="text-3xl md:text-4xl font-bold mb-2">10+</h3>
-                <p className="text-sm md:text-base opacity-90">TEAM ADVISORS</p>
-              </div>
-              <div>
-                <h3 className="text-3xl md:text-4xl font-bold mb-2">10+</h3>
-                <p className="text-sm md:text-base opacity-90">GLORIOUS YEARS</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <WhyChooseUs />
       </section>
 
       {/* Team Section */}
-      <section className="py-16 px-4 bg-gray-50">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-[#98C85A] font-semibold mb-2 text-lg">PROFESSIONAL TEAM</p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Meet Our Leadership Team</h2>
-          <p className="text-lg text-gray-600 mb-12 max-w-4xl mx-auto leading-relaxed">
-            Our strength lies in our people – passionate designers, developers, and innovators who bring 
-            creativity and expertise to every project. With a professional team at the core, we deliver solutions 
-            that inspire and perform.
-          </p>
-          
-          <div className="grid md:grid-cols-3 gap-8 mb-8">
-            {teamMembers.map((member, index) => (
-              <div key={index} className="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow">
-                <div className="bg-gray-200 h-64 flex items-center justify-center">
-                  <div className="text-center text-gray-500">
-                    <div className="w-20 h-20 bg-gray-300 rounded-full mx-auto mb-4 flex items-center justify-center">
-                      <span className="text-2xl">👤</span>
-                    </div>
-                    <p className="text-sm">Photo Coming Soon</p>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <h3 className="text-xl font-bold mb-1">{member.name}</h3>
-                  <p className="text-gray-600 mb-4">{member.position}</p>
-                  <div className="flex justify-center gap-3">
-                    <a href={member.social.linkedin} className="w-8 h-8 bg-blue-600 rounded flex items-center justify-center">
-                      <span className="text-white text-sm">in</span>
-                    </a>
-                    <a href={member.social.facebook} className="w-8 h-8 bg-blue-500 rounded flex items-center justify-center">
-                      <span className="text-white text-sm">f</span>
-                    </a>
-                    <a href={member.social.github} className="w-8 h-8 bg-gray-800 rounded flex items-center justify-center">
-                      <span className="text-white text-sm">gh</span>
-                    </a>
-                    <a href={member.social.email} className="w-8 h-8 bg-red-500 rounded flex items-center justify-center">
-                      <span className="text-white text-sm">@</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-          
-          {/* Pagination dots */}
-          <div className="flex justify-center gap-2">
-            <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
-            <div className="w-3 h-3 bg-[#98C85A] rounded-full"></div>
-            <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
-            <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
-          </div>
-        </div>
-      </section>
+      <div className="mt-[-120px]">
+        <AboutTeamSection teamMembers={mockRootProps.teamMembers} />
+      </div>
 
       {/* Case Studies Section */}
       <section className="py-16 px-4 bg-white">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-[#98C85A] font-semibold mb-2 text-lg">Our Portfolio</p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Case Studies</h2>
-          <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">
-            Explore our recent software projects and see how we've helped companies transform their digital presence
-          </p>
-          
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-              <div className="bg-gradient-to-br from-cyan-400 to-blue-600 h-48 flex items-center justify-center">
-                <img src={assets.CaseStudy1} alt="Analytics Dashboard" className="w-full h-full object-cover" />
-              </div>
-              <div className="p-6 text-left">
-                <h3 className="text-xl font-bold mb-2">Analytics SaaS Platform</h3>
-                <p className="text-gray-600 mb-4">
-                  Complete dashboard redesign for a data analytics company, improving user engagement by 40%.
-                </p>
-                <button className="text-[#98C85A] font-semibold hover:underline">Read More →</button>
-              </div>
-            </div>
-            
-            <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-              <div className="bg-gradient-to-br from-green-400 to-teal-600 h-48 flex items-center justify-center">
-                <img src={assets.CaseStudy1} alt="Mobile App" className="w-full h-full object-cover" />
-              </div>
-              <div className="p-6 text-left">
-                <h3 className="text-xl font-bold mb-2">FinTech Mobile App</h3>
-                <p className="text-gray-600 mb-4">
-                  End-to-end mobile application design and development for a financial services startup.
-                </p>
-                <button className="text-[#98C85A] font-semibold hover:underline">Read More →</button>
-              </div>
-            </div>
-            
-            <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
-              <div className="bg-gradient-to-br from-blue-400 to-indigo-600 h-48 flex items-center justify-center">
-                <img src={assets.CaseStudy1} alt="E-commerce Platform" className="w-full h-full object-cover" />
-              </div>
-              <div className="p-6 text-left">
-                <h3 className="text-xl font-bold mb-2">E-Commerce Platform</h3>
-                <p className="text-gray-600 mb-4">
-                  Custom web application development for a growing e-commerce business with advanced features.
-                </p>
-                <button className="text-[#98C85A] font-semibold hover:underline">Read More →</button>
-              </div>
-            </div>
+        <div className="max-w-[1247px] mx-auto">
+          <div className="text-center mb-12">
+            <p className="text-[#98C85A] font-semibold mb-2 text-lg">Our Portfolio</p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">Case Studies</h2>
+            <p className="text-lg text-gray-600 mb-12 max-w-3xl mx-auto">
+              Explore our recent software projects and see how we've helped companies transform their digital presence
+            </p>
+          </div>
+
+          {/* Portfolio Cards Grid */}
+          <div className="flex flex-wrap justify-center gap-[39px] mb-12">
+            <PortfolioCard
+              image="https://images.unsplash.com/photo-1708192548343-6359167a3efe?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTAwNDR8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMHRlY2hub2xvZ3klMjBkYXNoYm9hcmQlMjBjb3Jwb3JhdGV8ZW58MHwwfHxibHVlfDE3NjEyMTI0MTV8MA&ixlib=rb-4.1.0&q=85"
+              imageAlt="Business merger platform - Vishal Tiwari on Unsplash"
+              title="MergerDomo"
+              description="Custom Wallpaper Platform with AI-Powered Design Tools"
+              category="UI/UX Design"
+              featured={true}
+            />
+            <PortfolioCard
+              image="https://images.unsplash.com/photo-1758613656356-b3d9030a9ff8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTAwNDR8MHwxfHNlYXJjaHwxfHxwaG90b2dyYXBoeSUyMGNhbWVyYSUyMHN0dWRpbyUyMGNyZWF0aXZlfGVufDB8MHx8fDE3NjEyMTI0MTV8MA&ixlib=rb-4.1.0&q=85"
+              imageAlt="Photography production studio - Vitaly Gariev on Unsplash"
+              title="FOTOART Production"
+              description="Enterprise Customer Relationship Management System"
+              category="Enterprise Systems"
+              featured={false}
+            />
+            <PortfolioCard
+              image="https://images.unsplash.com/photo-1648134859182-98df6e93ef58?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTAwNDR8MHwxfHNlYXJjaHw3fHxhbmFseXRpY3MlMjBkYXNoYm9hcmQlMjBkYXRhJTIwY2hhcnRzfGVufDB8MHx8Ymx1ZXwxNzYxMjEyNDE1fDA&ixlib=rb-4.1.0&q=85"
+              imageAlt="Analytics dashboard - Team Nocoloco on Unsplash"
+              title="Ucom Entertainment"
+              description="Real-time Analytics SaaS Platform for Business Intelligence"
+              category="Saas Platform"
+              featured={false}
+            />
+          </div>
+
+          {/* Load More Button */}
+          <div className="flex justify-center">
+            <button
+              className="w-[182px] h-[48px] bg-[#98C85A] rounded-[8px] text-white text-[16px] leading-[24px] font-semibold hover:bg-[#87b74a] transition-colors duration-200"
+              style={{ fontFamily: "'Poppins', sans-serif" }}
+            >
+              Load More
+            </button>
           </div>
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="py-16 px-4 bg-gray-50">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-[#98C85A] font-semibold mb-2 text-lg">See What Our Clients Say About Us</p>
-          
-          <div className="flex items-center justify-center gap-8 mb-8">
-            <button className="w-10 h-10 flex items-center justify-center rounded-full bg-white shadow-md hover:bg-gray-100 transition">
-              <span className="text-gray-600">‹</span>
-            </button>
-            
-            <h2 className="text-3xl md:text-4xl font-bold">What Our Clients Say About Us</h2>
-            
-            <button className="w-10 h-10 flex items-center justify-center rounded-full bg-white shadow-md hover:bg-gray-100 transition">
-              <span className="text-gray-600">›</span>
-            </button>
+      {/* Our Clients Section - Copied from Home page */}
+      <section className="py-8 bg-white">
+        {/* Heading */}
+        <div className="text-center mb-8">
+          <h4 className="text-green-700 text-gradient font-semibold text-[18px]">Our Clients Over the Years</h4>
+          <h2 className="text-xl md:text-2xl font-bold text-black">Our Clients</h2>
+        </div>
+
+        {/* Clients Logos */}
+        <div ref={scrollRef} className="flex items-center justify-center gap-5 md:gap-10 overflow-x-auto px-4 md:px-20 max-w-lg md:max-w-full mx-auto snap-x snap-mandatory scrollbar-hide">
+          {/* Card 1 */}
+          <div className="ml-257 md:ml-0 min-w-[50%] md:min-w-[172px] rounded-lg shadow-md w-40 md:w-[172px] h-27 md:h-[96px] flex items-center justify-center bg-gradient-to-bl from-[#FEF9C3] to-[#FFD700]">
+            <img src={client[0].img} alt={client[0].alt} className="h-[28px] w-[91px] object-contain" />
           </div>
-          
-          <div className="grid md:grid-cols-3 gap-8 mb-8">
-            {/* Testimonial 1 */}
-            <div className="relative">
-              <div className="bg-white p-8 rounded-2xl shadow-lg relative">
-                <div className="absolute -top-4 left-8">
-                  <div className="w-16 h-16 bg-gray-300 rounded-full border-4 border-white shadow-lg flex items-center justify-center">
-                    <span className="text-gray-500 text-xl">👤</span>
-                  </div>
-                </div>
-                <div className="pt-8">
-                  <h4 className="font-bold mb-1">Hannah Schmitt</h4>
-                  <p className="text-gray-600 text-sm mb-4">Lead Designer</p>
-                  <div className="flex justify-center mb-4">
-                    <div className="flex text-yellow-400">
-                      ★★★★★
-                    </div>
-                  </div>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus nibh mauris, nec turpis orci lectus maecenas. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu. Faucibus venenatis felis id augue sit cursus pellentesque enim.
-                  </p>
-                </div>
-              </div>
-              {/* Green curved decoration */}
-              <div className="absolute -bottom-4 -left-4 w-20 h-20 bg-[#98C85A] rounded-full opacity-20"></div>
-            </div>
-            
-            {/* Testimonial 2 */}
-            <div className="relative">
-              <div className="bg-white p-8 rounded-2xl shadow-lg relative">
-                <div className="absolute -top-4 left-8">
-                  <div className="w-16 h-16 bg-gray-300 rounded-full border-4 border-white shadow-lg flex items-center justify-center">
-                    <span className="text-gray-500 text-xl">👤</span>
-                  </div>
-                </div>
-                <div className="pt-8">
-                  <h4 className="font-bold mb-1">Hannah Schmitt</h4>
-                  <p className="text-gray-600 text-sm mb-4">Lead Designer</p>
-                  <div className="flex justify-center mb-4">
-                    <div className="flex text-yellow-400">
-                      ★★★★★
-                    </div>
-                  </div>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus nibh mauris, nec turpis orci lectus maecenas. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu. Faucibus venenatis felis id augue sit cursus pellentesque enim.
-                  </p>
-                </div>
-              </div>
-            </div>
-            
-            {/* Testimonial 3 */}
-            <div className="relative">
-              <div className="bg-white p-8 rounded-2xl shadow-lg relative">
-                <div className="absolute -top-4 left-8">
-                  <div className="w-16 h-16 bg-gray-300 rounded-full border-4 border-white shadow-lg flex items-center justify-center">
-                    <span className="text-gray-500 text-xl">👤</span>
-                  </div>
-                </div>
-                <div className="pt-8">
-                  <h4 className="font-bold mb-1">Hannah Schmitt</h4>
-                  <p className="text-gray-600 text-sm mb-4">Lead Designer</p>
-                  <div className="flex justify-center mb-4">
-                    <div className="flex text-yellow-400">
-                      ★★★★★
-                    </div>
-                  </div>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cursus nibh mauris, nec turpis orci lectus maecenas. Suspendisse sed magna eget nibh in turpis. Consequat duis diam lacus arcu. Faucibus venenatis felis id augue sit cursus pellentesque enim.
-                  </p>
-                </div>
-              </div>
-              {/* Green curved decoration */}
-              <div className="absolute -bottom-4 -right-4 w-20 h-20 bg-[#98C85A] rounded-full opacity-20"></div>
-            </div>
+
+          {/* Card 2 */}
+          <div className="min-w-[50%] md:min-w-[172px] rounded-lg shadow-md w-40 md:w-[200px] h-27 md:h-[96px] flex items-center justify-center bg-[linear-gradient(to_left_bottom,#808080_2%,#00C896F2_40%)]">
+            <img src={client[1].img} alt={client[1].alt} className="h-[33px] w-[101px] object-contain" />
           </div>
-          
-          {/* Pagination dots */}
-          <div className="flex justify-center gap-2">
-            <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
-            <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
-            <div className="w-3 h-3 bg-[#98C85A] rounded-full"></div>
-            <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
-            <div className="w-3 h-3 bg-gray-300 rounded-full"></div>
+
+          {/* Card 3 */}
+          <div className="min-w-[50%] md:min-w-[172px] rounded-lg shadow-md w-40 md:w-[200px] h-27 md:h-[96px] flex items-center justify-center bg-[linear-gradient(to_left_bottom,#808080_2%,#000000_50%)]">
+            <img src={client[2].img} alt={client[2].alt} className="h-[33px] w-[168px] object-contain" />
+          </div>
+
+          {/* Card 4 */}
+          <div className="min-w-[50%] md:min-w-[172px] rounded-lg shadow-md w-40 md:w-[200px] h-27 md:h-[96px] flex items-center justify-center bg-[linear-gradient(to_left_bottom,#000000_1%,#98C85A_40%)]">
+            <img src={client[3].img} alt={client[3].alt} className="h-[75px] w-[118px] object-contain" />
+          </div>
+
+          {/* Card 5 */}
+          <div className="min-w-[50%] md:min-w-[172px] rounded-lg shadow-md w-40 md:w-[200px] h-27 md:h-[96px] flex items-center justify-center bg-[linear-gradient(to_left_bottom,#808080_2%,#000000_50%)]">
+            <img src={client[4].img} alt={client[4].alt} className="h-[54px] w-[114px] object-contain" />
+          </div>
+
+          {/* Card 6 */}
+          <div className="min-w-[50%] md:min-w-[172px] rounded-lg shadow-md w-40 md:w-[200px] h-27 md:h-[96px] flex items-center justify-center bg-[linear-gradient(to_left_bottom,#FFFFFF_2%,#E5E7EB_40%)]">
+            <img src={client[5].img} alt={client[5].alt} className="h-[54px] w-[141px] object-contain" />
           </div>
         </div>
+
+        {/* Navigation Arrows */}
+        <div className="flex justify-center gap-6 mt-8">
+          <button onClick={() => scroll('left')} className="w-10 h-10 flex items-center justify-center rounded-full bg-white shadow-md hover:bg-gray-100 transition">
+            <img src={assets.colored_arrow1} alt='' className="w-2 text-green-700" />
+          </button>
+          <button onClick={() => scroll('right')} className="w-10 h-10 flex items-center justify-center rounded-full bg-white shadow-md hover:bg-gray-100 transition">
+            <img src={assets.colored_arrow2} alt='' className="w-2 text-green-700" />
+          </button>
+        </div>
       </section>
+
+
+      {/* What Our Clients Say About Us Section */}
+      <TestimonialsCarousel testimonials={testimonialsMockData.testimonials} />
     </div>
   )
 }

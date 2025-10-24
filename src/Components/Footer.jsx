@@ -6,15 +6,17 @@ const Footer = () => {
   return (
     <div className="w-full bg-white ">
       {/* Main Footer */}
-      <div className="flex flex-col md:flex-row  items-start gap-10 md:gap-6 lg:gap-12 px-6 md:px-10 lg:px-20 py-10 md:py-14 lg:py-16 ">
+      <div className="flex flex-col md:flex-row items-start gap-10 md:gap-6 lg:gap-12 px-10 py-10 md:py-14 lg:py-16 ">
 
         {/* Logo & About */}
-        <div className="flex flex-col gap-5 max-w-lg md:max-w-2xl ">
-          <img src={assets.Techfleek_Logo} alt="logo" className="w-40 md:w-44 lg:w-48" />
-          <p className="text-sm md:text-[16px]/[24px] leading-6 text-gray-700">
+        <div className="flex flex-col gap-5 max-w-lg md:max-w-md lg:max-w-lg items-start">
+          <div className="flex items-center ml-4">
+            <img src={assets.Techfleek_Logo} alt="logo" className="w-[175px]" />
+          </div>
+          <p className="text-sm md:text-[16px]/[24px] leading-6 text-gray-700 text-left ml-4">
             Leading the digital transformation revolution with innovative solutions that empower businesses to achieve extraordinary results.
           </p>
-          <div className="flex gap-2">
+          <div className="flex gap-2 ml-4">
             {[
               assets.facebook,
               assets.twitter,
@@ -102,7 +104,7 @@ const Footer = () => {
       <hr className="border border-gray-300 w-[95%] mx-auto" />
 
       {/* Lower Footer */}
-      <div className="flex flex-col md:flex-row justify-between items-center px-6 md:px-12 lg:px-20 py-4 gap-3">
+      <div className="flex flex-col md:flex-row justify-between items-center px-10 py-4 gap-3">
         <p className="text-sm text-gray-700 text-center md:text-left">
           © 2025 Techfleek Technologies Private Limited. All rights reserved.
         </p>
